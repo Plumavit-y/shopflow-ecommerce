@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopFlow - Modern E-commerce Template</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: { inter: ['Inter', 'Segoe UI', 'Arial', 'sans-serif'] },
+            colors: {
+              primary: '#3B82F6',
+              secondary: '#8B5CF6',
+              success: '#22C55E',
+              warning: '#F59E42',
+              darkbg: '#18181B',
+              lightbg: '#F9FAFB',
+            },
+          },
+        },
+        plugins: [],
+      }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/shopflow-logo.svg">
+
+    <!-- <style>
+
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .product-card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 8px 32px 0 rgba(76, 29, 149, 0.15); }
+        .product-card { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
+        .category-card {
+            transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), box-shadow 0.25s cubic-bezier(0.4,0,0.2,1);
+        }
+        .category-card:hover {
+            transform: translateY(-4px) scale(1.04) rotate(-1deg);
+            box-shadow: 0 6px 24px 0 rgba(76, 29, 149, 0.10);
+        }
+        .nav-link {
+            transition: color 0.2s cubic-bezier(0.4,0,0.2,1), border-bottom 0.2s cubic-bezier(0.4,0,0.2,1);
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #7c3aed !important;
+            border-bottom: 2px solid #7c3aed;
+        }
+        .cart-bounce {
+            animation: cart-bounce 0.5s cubic-bezier(0.4,0,0.2,1);
+        }
+        @keyframes cart-bounce {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+            60% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+        .btn-press:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body class="bg-lightbg dark:bg-darkbg text-gray-900 dark:text-gray-100 font-inter transition-colors duration-300">
+    <a href="#products" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white dark:bg-gray-800 text-purple-700 dark:text-purple-300 px-3 py-2 rounded shadow">Saltar al contenido</a>
+    <div id="liveRegion" class="sr-only" role="status" aria-live="polite"></div>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50 dark:bg-gray-800 dark:shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-3">
+                <div class="flex items-center space-x-2">
+  <span class="inline-block align-middle">
+    <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="40" height="40" rx="12" fill="#3B82F6"/>
+      <path d="M12 25C12 28 16 29 20 29C24 29 28 28 28 25C28 22 24 21 20 21C16 21 12 20 12 17C12 14 16 13 20 13C24 13 28 14 28 17" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </span>
+  <span class="text-xl font-bold text-gray-800 dark:text-gray-100 font-inter tracking-tight">ShopFlow</span>
+</div>
+                
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#" class="nav-link text-gray-600 dark:text-gray-300 dark:hover:text-white">Home</a>
+                    <a href="#products" class="nav-link text-gray-600 dark:text-gray-300 dark:hover:text-white">Products</a>
+                    <a href="#categories" class="nav-link text-gray-600 dark:text-gray-300 dark:hover:text-white">Categories</a>
+                    <a href="#" class="nav-link text-gray-600 dark:text-gray-300 dark:hover:text-white">About</a>
+                </div>
+                
+                <div class="flex items-center space-x-3">
+                    <button class="text-gray-600 hover:text-purple-600 dark:text-gray-300 dark:hover:text-purple-400" type="button" id="searchToggle" aria-label="Search">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <button id="cartBtn" class="relative text-gray-600 hover:text-purple-600 dark:text-gray-300 dark:hover:text-purple-400 transition-colors duration-200" aria-controls="cartSidebar" aria-expanded="false" type="button">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-purple-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center transition-transform duration-200">0</span>
+                    </button>
+                    <button id="profileBtn" class="bg-purple-600 text-white px-3 py-1.5 rounded-lg hover:bg-purple-700 dark:bg-purple-700 dark:hover:bg-purple-800" aria-haspopup="dialog" aria-expanded="false" type="button">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button id="darkToggle" class="ml-1 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-2.5 py-1.5 rounded-lg focus:outline-none transition-colors" title="Toggle dark mode" type="button" aria-pressed="false">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Search Modal -->
+    <div id="searchModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 w-full max-w-lg mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h2 id="searchModalTitle" class="text-xl font-bold dark:text-white">Search Products</h2>
+                <button id="closeSearchModal" class="text-gray-500 hover:text-gray-800 dark:text-gray-300" type="button" aria-label="Close search">&times;</button>
+            </div>
+            <input type="text" id="searchInput" placeholder="Search products..." class="w-full px-4 py-3 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white" aria-label="Search products">
+            <div class="mt-4">
+                <label for="categoryFilter" class="block text-sm font-medium mb-2 dark:text-gray-300">Category</label>
+                <select id="categoryFilter" class="w-full px-4 py-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+                    <option value="all">All Categories</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="home">Home & Living</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <section class="offers-strip" aria-label="Ofertas en movimiento">
+        <div class="offers-strip-track">
+            <div class="offers-strip-content">
+                <span class="offer-item"><i class="fas fa-bolt"></i> Hasta 40% en Electrónica</span>
+                <span class="offer-item"><i class="fas fa-tags"></i> 2x1 en Accesorios seleccionados</span>
+                <span class="offer-item"><i class="fas fa-shirt"></i> Fashion Week: -30% en Moda</span>
+                <span class="offer-item"><i class="fas fa-couch"></i> Hogar y Living con envío gratis</span>
+                <span class="offer-item"><i class="fas fa-dumbbell"></i> Deportes: ofertas flash hoy</span>
+            </div>
+            <div class="offers-strip-content" aria-hidden="true">
+                <span class="offer-item"><i class="fas fa-bolt"></i> Hasta 40% en Electrónica</span>
+                <span class="offer-item"><i class="fas fa-tags"></i> 2x1 en Accesorios seleccionados</span>
+                <span class="offer-item"><i class="fas fa-shirt"></i> Fashion Week: -30% en Moda</span>
+                <span class="offer-item"><i class="fas fa-couch"></i> Hogar y Living con envío gratis</span>
+                <span class="offer-item"><i class="fas fa-dumbbell"></i> Deportes: ofertas flash hoy</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero-animated-bg text-white py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="hero-layout">
+                <div class="hero-content">
+                    <span class="hero-eyebrow hero-text-fade-in">Ofertas exclusivas de temporada</span>
+                    <h1 class="hero-title hero-text-fade-in hero-delay-1">Tu próxima compra favorita está aquí</h1>
+                    <p class="hero-description hero-text-fade-in hero-delay-2">Descubre productos top, precios especiales y envíos rápidos en una experiencia de compra simple y segura.</p>
+                    <div class="hero-cta-group hero-text-fade-in hero-delay-3">
+                        <a href="#products" class="btn hero-btn-primary">
+                            <i class="fas fa-shopping-bag mr-2"></i> Ver productos
+                        </a>
+                        <a href="#categories" class="btn hero-btn-secondary">
+                            <i class="fas fa-th-large mr-2"></i> Explorar categorías
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-media hero-text-fade-in hero-delay-2">
+                    <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=700" alt="Productos destacados de ecommerce" class="hero-image" loading="eager" decoding="async" fetchpriority="high" referrerpolicy="no-referrer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="py-16 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">Shop by Category</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="category-card bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl p-6 text-white cursor-pointer hover:shadow-lg transition">
+                    <i class="fas fa-laptop text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold">Electronics</h3>
+                    <p class="opacity-80">150+ Products</p>
+                </div>
+                <div class="category-card bg-gradient-to-br from-pink-400 to-pink-600 rounded-xl p-6 text-white cursor-pointer hover:shadow-lg transition">
+                    <i class="fas fa-tshirt text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold">Fashion</h3>
+                    <p class="opacity-80">500+ Products</p>
+                </div>
+                <div class="category-card bg-gradient-to-br from-green-400 to-green-600 rounded-xl p-6 text-white cursor-pointer hover:shadow-lg transition">
+                    <i class="fas fa-couch text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold">Home & Living</h3>
+                    <p class="opacity-80">200+ Products</p>
+                </div>
+                <div class="category-card bg-gradient-to-br from-orange-400 to-orange-600 rounded-xl p-6 text-white cursor-pointer hover:shadow-lg transition">
+                    <i class="fas fa-dumbbell text-4xl mb-4"></i>
+                    <h3 class="text-xl font-semibold">Sports</h3>
+                    <p class="opacity-80">100+ Products</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section id="products" class="py-16 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-3xl font-bold dark:text-white">Featured Products</h2>
+                <select class="border rounded-lg px-4 py-2 bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-white">
+                    <option class="dark:text-white">Sort by: Featured</option>
+                    <option class="dark:text-white">Price: Low to High</option>
+                    <option class="dark:text-white">Price: High to Low</option>
+                    <option class="dark:text-white">Newest First</option>
+                </select>            </div>
+            
+            <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+</div>
+<template id="shimmerTemplate">
+  <div class="shimmer-grid">
+    <div class="shimmer-card shimmer-placeholder">
+      <div class="shimmer-img"></div>
+      <div class="shimmer-content">
+        <div class="shimmer-line long"></div>
+        <div class="shimmer-line medium"></div>
+        <div class="shimmer-line short"></div>
+      </div>
+    </div>
+    <div class="shimmer-card shimmer-placeholder">
+      <div class="shimmer-img"></div>
+      <div class="shimmer-content">
+        <div class="shimmer-line long"></div>
+        <div class="shimmer-line medium"></div>
+        <div class="shimmer-line short"></div>
+      </div>
+    </div>
+    <div class="shimmer-card shimmer-placeholder">
+      <div class="shimmer-img"></div>
+      <div class="shimmer-content">
+        <div class="shimmer-line long"></div>
+        <div class="shimmer-line medium"></div>
+        <div class="shimmer-line short"></div>
+      </div>
+    </div>
+    <div class="shimmer-card shimmer-placeholder">
+      <div class="shimmer-img"></div>
+      <div class="shimmer-content">
+        <div class="shimmer-line long"></div>
+        <div class="shimmer-line medium"></div>
+        <div class="shimmer-line short"></div>
+      </div>
+    </div>
+  </div>
+</template>
+<!--
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-16 bg-gray-100 dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 dark:bg-purple-900/50">
+                        <i class="fas fa-shipping-fast text-2xl text-purple-600 dark:text-purple-400"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2 dark:text-white">¡Envío Gratis!</h3>
+                    <p class="text-gray-600 dark:text-gray-300">En compras superiores a $50. Recibe tus productos rápido y sin costo.</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 dark:bg-purple-900/50">
+                        <i class="fas fa-undo text-2xl text-purple-600 dark:text-purple-400"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2 dark:text-white">Devoluciones Fáciles</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Política de devolución de 30 días. ¡Compra sin preocupaciones!</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 dark:bg-purple-900/50">
+                        <i class="fas fa-lock text-2xl text-purple-600 dark:text-purple-400"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2 dark:text-white">Pago 100% Seguro</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Tus datos protegidos con la máxima seguridad.</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 dark:bg-purple-900/50">
+                        <i class="fas fa-headset text-2xl text-purple-600 dark:text-purple-400"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2 dark:text-white">Soporte 24/7</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Nuestro equipo está siempre listo para ayudarte.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="gradient-bg py-16 text-white">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">¡No te pierdas nuestras ofertas!</h2>
+            <p class="mb-3 opacity-95 text-lg font-semibold">Aprovecha descuentos especiales por tiempo limitado en categorías seleccionadas.</p>
+            <p class="opacity-90">Encuentra precios únicos cada semana y descubre promociones exclusivas en tus productos favoritos.</p>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-white dark:bg-gray-900">
+        <div class="max-w-5xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">Lo que opinan nuestros clientes</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-xl shadow text-center dark:bg-gray-800">
+                    <p class="text-lg italic mb-4 dark:text-gray-300">“¡Increíble experiencia! Compré y recibí mi pedido en menos de 48 horas. Volveré a comprar sin duda.”</p>
+                    <div class="flex justify-center mb-2">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star-half-alt text-yellow-400"></i>
+                    </div>
+                    <span class="font-semibold dark:text-white">María G.</span>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl shadow text-center dark:bg-gray-800">
+                    <p class="text-lg italic mb-4 dark:text-gray-300">“La atención al cliente es excelente y los productos son de gran calidad. Recomiendo ShopFlow a todos mis amigos.”</p>
+                    <div class="flex justify-center mb-2">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <span class="font-semibold dark:text-white">Carlos P.</span>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl shadow text-center dark:bg-gray-800">
+                    <p class="text-lg italic mb-4 dark:text-gray-300">“Me encantan las ofertas y la variedad. Siempre encuentro lo que busco y a precios increíbles.”</p>
+                    <div class="flex justify-center mb-2">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <span class="font-semibold dark:text-white">Lucía R.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-shopping-bag text-2xl text-purple-400"></i>
+                        <span class="text-xl font-bold">ShopFlow</span>
+                    </div>
+                    <p class="text-gray-400">Your one-stop shop for amazing products at great prices.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">About Us</a></li>
+                        <li><a href="#" class="hover:text-white">Contact</a></li>
+                        <li><a href="#" class="hover:text-white">FAQs</a></li>
+                        <li><a href="#" class="hover:text-white">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Customer Service</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Shipping Info</a></li>
+                        <li><a href="#" class="hover:text-white">Returns</a></li>
+                        <li><a href="#" class="hover:text-white">Order Tracking</a></li>
+                        <li><a href="#" class="hover:text-white">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Síguenos</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://facebook.com/shopflow" class="text-gray-400 hover:text-white text-xl" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://twitter.com/shopflow" class="text-gray-400 hover:text-white text-xl" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com/shopflow" class="text-gray-400 hover:text-white text-xl" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://tiktok.com/@shopflow" class="text-gray-400 hover:text-white text-xl" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <a href="mailto:contacto@shopflow.com" class="text-gray-400 hover:text-white text-sm flex items-center justify-center"><i class="fas fa-envelope mr-2"></i> contacto@shopflow.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 ShopFlow. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="fixed top-0 right-0 w-96 h-full bg-white dark:bg-gray-800 shadow-2xl transform translate-x-full transition-transform z-50">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold dark:text-white">Your Cart</h2>
+                <div class="flex items-center gap-2 mt-2" id="checkoutViewToggleContainer">
+                  <label for="checkoutViewToggle" class="text-sm font-medium dark:text-gray-300">Modal</label>
+                  <input type="checkbox" id="checkoutViewToggle" class="toggle-switch" aria-label="Toggle checkout view" />
+                  <label for="checkoutViewToggle" class="text-sm font-medium dark:text-gray-300">Sidebar</label>
+                </div>
+                <button id="closeCart" class="text-gray-600 hover:text-gray-800 dark:text-gray-300">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div id="cartItems" class="flex-1 overflow-y-auto">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div id="cartSubtotalContainer" class="border-t pt-4 dark:border-gray-700">
+                <div class="flex justify-between mb-4">
+                    <span class="font-semibold dark:text-gray-300">Subtotal:</span>
+                    <span id="cartTotal" class="font-bold text-xl dark:text-white">$0.00</span>
+                </div>
+                <div id="cartActionButton"></div>
+            </div>
+        </div>
+    </div>
+<div id="profileModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-sm dark:bg-gray-800">
+        <div class="flex justify-between items-center mb-4">
+            <h2 id="profileModalTitle" class="text-2xl font-bold dark:text-white">Perfil</h2>
+            <button id="closeProfileModal" class="text-gray-500 hover:text-gray-800 dark:text-gray-300" type="button" aria-label="Cerrar modal de perfil">&times;</button>
+        </div>
+        <div class="text-center">
+            <img src="https://picsum.photos/seed/user123/100/100" alt="Avatar" class="w-24 h-24 rounded-full mx-auto mb-4" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <h3 class="text-xl font-semibold dark:text-white">Alex</h3>
+            <p class="text-gray-500 dark:text-gray-400">alex@example.com</p>
+        </div>
+        <div class="mt-6">
+            <a href="#" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-700 rounded">Mi Perfil</a>
+            <a href="#" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-700 rounded">Ajustes</a>
+            <a href="#" class="block py-2 px-4 text-red-500 hover:bg-red-50 dark:hover:bg-red-500/20 rounded">Cerrar Sesión</a>
+        </div>
+    </div>
+</div>
+
+<script src="assets/scripts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<!-- <script>
+    // Sample products data
+    // (JS moved to assets/scripts.js)
+-->
+
+</html>
